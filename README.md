@@ -8,7 +8,7 @@ Open source legal, compliance and regulatory agents from [NovaCopilot](https://e
 
 The agents return ready machine-readable agent objects (obligations, deadlines, risk, sanctions, case law, evidence chain), so you do not need your own RAG, GPU or rule interpretation. They work without a language model; plug them into any assistant when you want natural language on top.
 
-Documentation: https://stigprivate-design.github.io/nova-open-agents-docs/
+Documentation: https://legal.exploreworldai.com/en/developers/mcp
 Website: https://explorecopilotai.com
 Publisher: Valkiv Ventures AB, https://valkivventures.com
 
