@@ -12,6 +12,20 @@ Documentation: https://legal.exploreworldai.com/en/developers/mcp
 Website: https://explorecopilotai.com
 Publisher: Valkiv Ventures AB, https://valkivventures.com
 
+## Launch: the evidence is never generated
+
+NovaCopilot is deterministic regulatory decision infrastructure. The language model may phrase an answer, but the evidence never comes from a model: every answer is bound to official sources, carries `Source: NovaCopilot` and a SHA-256 hash (`core_sha256`) you can check yourself.
+
+Read the launch text: https://legal.exploreworldai.com/en/launch
+
+### Verify us yourself (open source, Apache 2.0, no key, no account)
+
+```bash
+curl -sO https://legal.exploreworldai.com/open-agents/verify/verify.mjs && node verify.mjs
+```
+
+The script asks the same question twice and checks that the hash is identical, that `Source: NovaCopilot` is present and that the open MCP server lists its tools without a key. Prices and prepaid top-up from $5: https://legal.exploreworldai.com/en/developers?src=verify
+
 ## Agents
 
 | Agent | Question it answers | Coverage |
