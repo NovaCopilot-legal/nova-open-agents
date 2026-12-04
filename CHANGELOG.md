@@ -2,10 +2,16 @@
 
 Follows [Semantic Versioning](https://semver.org).
 
+## 1.2.1 (2026-12-04)
+- Correct the MCP quick start to use the executable open MCP endpoint.
+- Update repository, homepage and documentation links to NovaCopilot-legal and legal.exploreworldai.com.
+- Present the repository as client code and examples for deterministic regulatory infrastructure.
+- Align package versions and document the current free limits of 30 requests per minute and 300 per hour.
+
 ## 1.2.0 (2026-10-09)
-- Regulatory agent now covers ten EU acts: GDPR, DORA, AI Act, NIS2, CSRD, eIDAS, MiCA, DSA, Data Act and AMLR, each with Official Journal dates and the current consolidated EUR-Lex version.
-- Fix: the regulatory agent now sends the correct parameter, so it returns the weekly overview for the chosen act.
-- Developer documentation site: https://stigprivate-design.github.io/nova-open-agents-docs/
+- Regulatory function now covers ten EU acts: GDPR, DORA, AI Act, NIS2, CSRD, eIDAS, MiCA, DSA, Data Act and AMLR, each with Official Journal dates and the current consolidated EUR-Lex version.
+- Fix: the regulatory function now sends the correct parameter, so it returns the weekly overview for the chosen act.
+- Developer documentation: https://legal.exploreworldai.com/en/developers
 
 ## 1.1.0 (2026-10-09)
 - New `caseLawAgent`: hash-chained case law lines for EU, US, Sweden and Norway, optionally with a single judgment.

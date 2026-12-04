@@ -1,10 +1,10 @@
 {
   "name": "novacopilot",
-  "version": "1.0.9",
+  "version": "1.2.1",
   "description": "NovaCopilot: deterministic EU regulatory JSON with SHA-256 receipts. Source-bound answers on GDPR, EU AI Act, DORA and EU law through a remote MCP server. Free tools need no key.",
   "author": { "name": "NovaCopilot", "url": "https://legal.exploreworldai.com" },
   "homepage": "https://legal.exploreworldai.com/en/developers/mcp",
-  "repository": "https://github.com/stigprivate-design/nova-open-agents",
+  "repository": "https://github.com/NovaCopilot-legal/nova-open-agents",
   "license": "Apache-2.0",
   "keywords": ["novacopilot", "novacopilot mcp", "sha-256 receipt"]
 }

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nova-open-agents"
-version = "1.1.0"
-description = "Open source legal, compliance, regulatory, case law and risk agents powered by NovaCopilot agent objects."
+version = "1.2.1"
+description = "Apache 2.0 client code and examples for NovaCopilot deterministic regulatory infrastructure."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Valkiv Ventures AB" }]
@@ -14,8 +14,8 @@ dependencies = []
 keywords = ["regtech", "compliance", "legal", "ai-agents", "gdpr", "dora", "case-law"]
 
 [project.urls]
-Homepage = "https://explorecopilotai.com"
-Source = "https://github.com/stigprivate-design/nova-open-agents"
+Homepage = "https://legal.exploreworldai.com/en/developers#source-code"
+Source = "https://github.com/NovaCopilot-legal/nova-open-agents"
 Publisher = "https://valkivventures.com"
 
 [tool.setuptools]

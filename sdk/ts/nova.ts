@@ -1,7 +1,7 @@
-// NovaCopilot Open Agents SDK (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
-export const SDK_VERSION = "1.2.0";
+// NovaCopilot client code (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
+export const SDK_VERSION = "1.2.1";
 export const NOVA_BASE = "https://legal.exploreworldai.com/api/public/v1";
-export const USER_AGENT = `NovaOpenAgent/${SDK_VERSION} (+https://legal.exploreworldai.com/en/open-agents)`;
+export const USER_AGENT = `NovaOpenAgent/${SDK_VERSION} (+https://legal.exploreworldai.com/en/developers#source-code)`;
 
 export type Regulation = "gdpr" | "dora" | "ai-act" | "nis2" | "csrd" | "eidas" | "mica" | "dsa" | "data-act" | "amlr";
 export type Jurisdiction = "eu" | "us" | "se" | "no";

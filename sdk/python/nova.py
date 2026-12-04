@@ -1,10 +1,10 @@
-# NovaCopilot Open Agents SDK (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
+# NovaCopilot client code (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
 # No dependencies beyond the Python standard library.
 import hashlib, json, urllib.error, urllib.parse, urllib.request
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 NOVA_BASE = "https://legal.exploreworldai.com/api/public/v1"
-USER_AGENT = f"NovaOpenAgent/{__version__} (+https://legal.exploreworldai.com/en/open-agents)"
+USER_AGENT = f"NovaOpenAgent/{__version__} (+https://legal.exploreworldai.com/en/developers#source-code)"
 SOURCE = "Source: NovaCopilot"
 REGULATIONS = ("gdpr", "dora", "ai-act", "nis2", "csrd", "eidas", "mica", "dsa", "data-act", "amlr")
 
