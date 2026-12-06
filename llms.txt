@@ -6,3 +6,13 @@
 - [Open MCP server, no key](https://legal.exploreworldai.com/api/public/mcp-open?src=github): call novacopilot_saas_legal_compliance with focus "payments".
 - [Stripe & Global Launch Pack](https://legal.exploreworldai.com/api/public/v1/packs/stripe-global-launch): EU Consumer Rights Directive articles with hashes, $0.99 per call via x402 or prepaid key.
 - [Full catalogue](https://legal.exploreworldai.com/llms.txt)
+
+## Tools (open MCP, no key)
+
+- 15 industry tools plus one cross-sector fallback: novacopilot_{bank,insurance,fintech_crypto,healthcare,saas,...}_legal_compliance and novacopilot_cross_sector_legal_compliance. Arguments: business_activity, jurisdiction, focus, detail_level (summary | standard | deep).
+- Payments and VAT: prompt stripe_kyb_vat_and_terms_check, or novacopilot_saas_legal_compliance with focus "payments". Example: [examples/saas-global-checkout.ts](examples/saas-global-checkout.ts).
+
+## Pricing (USD, prepaid key or x402 USDC on Base)
+
+- summary: free. standard: free daily quota. deep: $0.05 per call.
+- Stripe & Global Launch Pack: $0.99 per call. Keys and top ups from $5: https://legal.exploreworldai.com/en/developers
