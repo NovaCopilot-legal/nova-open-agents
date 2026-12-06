@@ -4,6 +4,8 @@
 
 Paste your URL and know if you are ready to turn on Stripe Live Mode: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
 
+Before you build, invest, launch or connect an agent, run the top 6 KYA and legal terms checks on any URL (scan_sha256 receipt): **https://legal.exploreworldai.com/en/kya-readiness?src=github**. MCP prompt: `kya_and_url_readiness_check` (required `url_or_domain`, optional `role`: builder, investor or agent).
+
 ### 1-click MCP install (no key, no clone)
 
 Cursor (`~/.cursor/mcp.json`), Claude Desktop and Windsurf (`~/.codeium/windsurf/mcp_config.json`):
