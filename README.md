@@ -1,5 +1,17 @@
 # NovaCopilot client code and examples
 
+## Paste your URL. Know if you are ready to turn on Stripe Live Mode.
+
+Check seller, seller country, buyer type and markets against deterministic, source-bound EU rules before your first live payment: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
+
+One-click MCP (no key):
+
+```json
+{ "mcpServers": { "novacopilot": { "url": "https://legal.exploreworldai.com/api/public/mcp-open?src=github" } } }
+```
+
+Then ask your coding agent: *Call novacopilot_saas_legal_compliance with focus "payments" for my checkout.* Law comes with article IDs and answer_sha256, payment provider practice is labelled as such, and register gaps (VAT) are stated openly. Machine summary: [llms.txt](llms.txt).
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.2.1-informational)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
