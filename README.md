@@ -1,16 +1,30 @@
 # NovaCopilot client code and examples
 
-## Paste your URL. Know if you are ready to turn on Stripe Live Mode.
+## Before you turn on Stripe, Shopify, Klarna or PayPal: check if you can legally sell globally
 
-Check seller, seller country, buyer type and markets against deterministic, source-bound EU rules before your first live payment: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
+Paste your URL and know if you are ready to turn on Stripe Live Mode: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
 
-One-click MCP (no key):
+### 1-click MCP install (no key, no clone)
+
+Cursor (`~/.cursor/mcp.json`), Claude Desktop and Windsurf (`~/.codeium/windsurf/mcp_config.json`):
 
 ```json
 { "mcpServers": { "novacopilot": { "url": "https://legal.exploreworldai.com/api/public/mcp-open?src=github" } } }
 ```
 
-Then ask your coding agent: *Call novacopilot_saas_legal_compliance with focus "payments" for my checkout.* Law comes with article IDs and answer_sha256, payment provider practice is labelled as such, and register gaps (VAT) are stated openly. Machine summary: [llms.txt](llms.txt).
+Claude Code:
+
+```bash
+claude mcp add --transport http novacopilot https://legal.exploreworldai.com/api/public/mcp-open?src=github
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{ "servers": { "novacopilot": { "type": "http", "url": "https://legal.exploreworldai.com/api/public/mcp-open?src=github" } } }
+```
+
+Then ask your coding agent: *Call novacopilot_saas_legal_compliance with focus "payments" for my checkout.* Law comes with article IDs and answer_sha256, payment provider practice is labelled as such, and register gaps (VAT) are stated openly. Full example: [examples/saas-global-checkout.ts](examples/saas-global-checkout.ts). Machine summary: [llms.txt](llms.txt).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.2.1-informational)
