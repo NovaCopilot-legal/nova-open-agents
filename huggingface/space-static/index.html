@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaCopilot Legal Verifier</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#0b1f3a;line-height:1.6}pre{background:#f1f4f8;padding:14px;border-radius:8px;overflow:auto}a{color:#0b5cad}</style></head><body>
+<h1>NovaCopilot Legal Verifier</h1>
+<p>Deterministic, source-bound answers on GDPR, EU AI Act, DORA, NIS2 and MiCA. Every answer carries a source link and a SHA-256 receipt. Open read tools need no API key and have no token fees.</p>
+<h2>Connect in Claude, Cursor or any MCP client</h2>
+<pre>{
+  "mcpServers": {
+    "novacopilot": {
+      "type": "http",
+      "url": "https://legal.exploreworldai.com/api/public/mcp-open?src=huggingface"
+    }
+  }
+}</pre>
+<p>Claude Code:</p>
+<pre>claude mcp add --transport http novacopilot "https://legal.exploreworldai.com/api/public/mcp-open?src=huggingface"</pre>
+<h2>Try first</h2>
+<p>Ask: "What does GDPR Article 28 require from a processor? Cite the source."</p>
+<h2>Links</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/NovaCopilot/novacopilot-eu-compliance-eval-50">Dataset: 50 verified EU compliance questions</a></li>
+<li><a href="https://legal.exploreworldai.com/en/developers/mcp?src=huggingface">Developer guide and tool list</a></li>
+<li><a href="https://legal.exploreworldai.com/en/developers?src=huggingface">Get a key for paid tools</a></li>
+</ul>
+<p><small>Source: NovaCopilot</small></p>
+</body></html>

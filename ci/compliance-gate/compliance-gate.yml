@@ -1,0 +1,18 @@
+# Copy to .github/workflows/compliance-gate.yml
+name: NovaCopilot compliance gate
+on: [pull_request]
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check compliance drift
+        run: |
+          BODY=$(jq -c --slurpfile b compliance-baseline.json '. + {previous_topic_hashes: $b[0].topic_hashes}' compliance-profile.json)
+          CODE=$(curl -s -o drift.json -w '%{http_code}' -X POST \
+            -H 'content-type: application/json' -H 'user-agent: NovaOpenAgent compliance-gate' \
+            --data "$BODY" https://legal.exploreworldai.com/api/public/v1/compliance-drift)
+          if [ "$CODE" = "304" ]; then echo "No regulatory drift for this profile."; exit 0; fi
+          if [ "$CODE" != "200" ]; then echo "Check unavailable (HTTP $CODE)"; exit 0; fi
+          jq '.changed_topics' drift.json
+          if [ "$(jq -r '.changed' drift.json)" = "true" ]; then echo "::warning::Regulatory drift: review changed_topics"; exit 1; fi

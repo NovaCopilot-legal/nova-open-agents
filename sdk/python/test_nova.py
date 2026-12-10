@@ -1,4 +1,4 @@
-# Offline tests: no network calls.
+# Offline-tester: ingen nettverkskall.
 import unittest
 import nova
 

@@ -1,10 +1,8 @@
-# NovaCopilot client code and examples
+# NovaCopilot Open Agents
 
 ## Before you turn on Stripe, Shopify, Klarna or PayPal: check if you can legally sell globally
 
 Paste your URL and know if you are ready to turn on Stripe Live Mode: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
-
-Before you build, invest, launch or connect an agent, run the top 6 KYA and legal terms checks on any URL (scan_sha256 receipt): **https://legal.exploreworldai.com/en/kya-readiness?src=github**. MCP prompt: `kya_and_url_readiness_check` (required `url_or_domain`, optional `role`: builder, investor or agent).
 
 ### 1-click MCP install (no key, no clone)
 
@@ -29,54 +27,39 @@ VS Code (`.vscode/mcp.json`):
 Then ask your coding agent: *Call novacopilot_saas_legal_compliance with focus "payments" for my checkout.* Law comes with article IDs and answer_sha256, payment provider practice is labelled as such, and register gaps (VAT) are stated openly. Full example: [examples/saas-global-checkout.ts](examples/saas-global-checkout.ts). Machine summary: [llms.txt](llms.txt).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.2.1-informational)
+![Version](https://img.shields.io/badge/version-1.3.0-informational)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-Apache 2.0 client code and examples for [NovaCopilot](https://legal.exploreworldai.com), deterministic regulatory infrastructure with source-bound answers. Free lookups need no key. Paid deep answers are optional and use prepaid access.
+Open source legal, compliance and regulatory agents from [NovaCopilot](https://explorecopilotai.com). Free for companies, municipalities and public bodies. No key, no contract, no pilot.
 
-Documentation: https://legal.exploreworldai.com/en/developers/mcp
-Source code: https://legal.exploreworldai.com/en/developers#source-code
-Publisher: Valkiv Ventures AB, https://valkivventures.com
+The agents return ready machine-readable agent objects (obligations, deadlines, risk, sanctions, case law, evidence chain), so you do not need your own RAG, GPU or rule interpretation. They work without a language model; plug them into any assistant when you want natural language on top.
 
-<!-- agent-prompt:start -->
-## Paste this into your agent
+Documentation: https://novacopilot-legal.github.io/nova-open-agents-docs/
+Website: https://explorecopilotai.com
+Publisher: Valkiv Ventures AB, Reg. no. 556995-1311, VAT SE556995131101, D-U-N-S® 352720102, Kungsgatan 8, 111 43 Stockholm, Sweden. https://valkivventures.com
 
-```text
-Connect to the MCP server https://legal.exploreworldai.com/api/public/mcp-open.
-First make a free call for [COMPANY / REGULATION].
-If a deeper answer is needed, POST https://legal.exploreworldai.com/api/public/v1/trial-key for a free key with 50 calls (no account) and send it only in the x-partner-key header.
-Return the full chain with the answer_sha256 receipt and Source: NovaCopilot.
-At 402, POST https://legal.exploreworldai.com/api/public/v1/topup with the key header to get a mobile payment QR, and POST https://legal.exploreworldai.com/api/public/v1/subkeys for budget-limited sub-keys.
-```
+## Agents
 
-Live JSON answers, no key: [Banking](https://legal.exploreworldai.com/api/public/v1/industries/banking) · [Insurance](https://legal.exploreworldai.com/api/public/v1/industries/insurance) · [Health](https://legal.exploreworldai.com/api/public/v1/industries/health)
-<!-- agent-prompt:end -->
-
-## Launch: the evidence is never generated
-
-NovaCopilot is deterministic regulatory decision infrastructure. The language model may phrase an answer, but the evidence never comes from a model: every answer is bound to official sources, carries `Source: NovaCopilot` and a SHA-256 hash (`core_sha256`) you can check yourself.
-
-Read the launch text: https://legal.exploreworldai.com/en/launch
-
-### Verify us yourself (open source, Apache 2.0, no key, no account)
-
-```bash
-curl -sO https://legal.exploreworldai.com/open-agents/verify/verify.mjs && node verify.mjs
-```
-
-The script asks the same question twice and checks that the hash is identical, that `Source: NovaCopilot` is present and that the open MCP server lists its tools without a key. Prices and prepaid top-up from $5: https://legal.exploreworldai.com/en/developers?src=verify
-
-## Client functions
-
-| Function | Question it answers | Coverage |
+| Agent | Question it answers | Coverage |
 |---|---|---|
 | `legalAgent` | What applies? | Provision node with case law and evidence chain (SE, NO, US, EU) |
 | `complianceAgent` | What must we do? | Obligations from a company profile (country, industry, employees, turnover) |
 | `regulatoryAgent` | What changed this week? | GDPR, DORA, AI Act, NIS2, CSRD, eIDAS, MiCA, DSA, Data Act, AMLR with Official Journal dates and the current EUR-Lex version |
 | `caseLawAgent` | How have courts decided? | Hash-chained case law lines per act: EU, US (incl. Supreme Court), Sweden, Norway |
 | `riskAgent` | What do we risk? | Risk objects, sanctions and supervisory decisions in one answer |
+| `riskAgentV2` | What do we risk right now? | Verified sanctions and recent events per company |
+| `boardAgent` | What does the board need to know? | Change, risk and capital per company |
+| `capitalAgent` | How is capital affected? | SEC 10-K capital expenditure |
+| `marketAccessAgent` | Where are we verified to operate? | Filings and supervisory decisions per jurisdiction |
+| `reputationAgent` | Which verified events affect trust? | Sanctions and judgments as respondent only |
+| `supplyChainAgent` | What applies to our supply chain? | EU and US value chain and product rules |
+| `aiCapitalAgent` | Where does capital flow in AI? | 10-K capital expenditure across AI companies |
 
-The existing function names remain unchanged for compatibility. They call NovaCopilot's deterministic JSON endpoints and do not generate legal evidence.
+Every answer from the seven agents above starts with the same header:
+
+```json
+{ "agent": "Board Agent", "version": "1.3.0", "source": "NovaCopilot", "confidence": 0.91, "evidence_count": 12, "partner_features_available": true }
+```
 
 ## Trust by design
 
@@ -84,7 +67,7 @@ The existing function names remain unchanged for compatibility. They call NovaCo
 - **No guessing.** Missing data is returned as `not_in_register`.
 - **Stable identifiers.** Object IDs and published hash formulas are append-only and never change, so stored evidence stays valid.
 - **Daily verification.** Official sources (EUR-Lex, national courts and registers) are checked daily.
-- **Zero runtime dependencies.** The Python client uses only the standard library; the TypeScript client uses `fetch`.
+- **Zero dependencies.** The Python SDK uses only the standard library; the TypeScript SDK uses `fetch`.
 
 ## Quick start
 
@@ -92,9 +75,9 @@ The existing function names remain unchanged for compatibility. They call NovaCo
 git clone https://github.com/NovaCopilot-legal/nova-open-agents
 cd nova-open-agents
 node --experimental-strip-types examples/risk-and-case-law.ts
+node --experimental-strip-types examples/evidence-depth.ts   # more calls, better answers (Evidence Graph)
+node --experimental-strip-types examples/eu-national-answers.ts
 ```
-
-The direct TypeScript example requires Node.js 22.6 or later.
 
 ```ts
 import { regulatoryAgent, riskAgent, caseLawAgent } from "./index.ts";
@@ -111,23 +94,23 @@ print(regulatory_agent("dora")["objects"]["official_text"])
 print(risk_agent("gdpr")["proof"])
 ```
 
-The source repository is the currently supported installation path. npm and PyPI packages are not published yet. More in [`examples/`](examples).
+npm and PyPI packages (`nova-open-agents`) are prepared and will be published shortly. More in [`examples/`](examples).
 
 ## MCP
 
-Connect an MCP client to the executable open server:
+### National business answers
 
-`https://legal.exploreworldai.com/api/public/mcp-open`
+`examples/eu-national-answers.ts` reads EU requirements, registered actions and national supervisory evidence through the existing public Answer Kit API. Checked examples cover German security guidance, French security enforcement, Italian legal basis, Irish security and breach notification, Spanish legal basis and information, and Dutch customer information. Guidance is not a sanction or court precedent. EU article verification does not verify a national decision: national checks cover only the saved original excerpt, expire after 30 days and carry their own hash. These are not full-text or appeal checks; Spain's decision date remains unknown. Missing national evidence stays explicit. Detailed graph relationships still require authorised access. Source: NovaCopilot.
 
-The discovery document is available separately at `https://legal.exploreworldai.com/.well-known/mcp.json`. It describes the server and is not the connection endpoint.
+Connect any MCP assistant to `https://legal.exploreworldai.com/.well-known/mcp.json`.
 
 ## Fair use
 
-Open API access is free within the published limits: 30 requests per minute and 300 requests per hour per address. Paid keys provide higher limits. Identify your integration with a clear User-Agent; the client sends `NovaOpenAgent/<version>` for compatibility with the public API.
+Open access is free. Identify your integration with a clear User-Agent (the SDK sends `NovaOpenAgent/<version>`). Unknown high-volume crawlers are limited to 100 requests per minute.
 
 ## Enterprise
 
-Organisations that need guarantees can get NovaCopilot Enterprise: service level agreement, dedicated support, higher volumes, private deployment of decision objects and onboarding for compliance teams. See [ENTERPRISE.md](ENTERPRISE.md) or contact stig@valkiv.com.
+Organisations that need guarantees can get NovaCopilot Enterprise: service level agreement, dedicated support, private deployment of agent objects and onboarding for compliance teams. See [ENTERPRISE.md](ENTERPRISE.md) or contact stig@valkiv.com.
 
 ## Project
 
@@ -136,3 +119,7 @@ Organisations that need guarantees can get NovaCopilot Enterprise: service level
 ## License
 
 Code: Apache 2.0. Data is delivered by NovaCopilot and is not part of this repository. Cite as "Source: NovaCopilot". Answers are machine-readable reference material, not legal advice.
+
+## Agent skills
+
+Ready SKILL.md files: [skills/](skills/README.md).

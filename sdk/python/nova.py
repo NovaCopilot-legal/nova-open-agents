@@ -1,12 +1,11 @@
-# NovaCopilot client code (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
+# NovaCopilot Open Agents SDK (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
 # No dependencies beyond the Python standard library.
 import hashlib, json, urllib.error, urllib.parse, urllib.request
 
-__version__ = "1.2.1"
+__version__ = "1.1.0"
 NOVA_BASE = "https://legal.exploreworldai.com/api/public/v1"
-USER_AGENT = f"NovaOpenAgent/{__version__} (+https://legal.exploreworldai.com/en/developers#source-code)"
+USER_AGENT = f"NovaOpenAgent/{__version__} (+https://legal.exploreworldai.com/en/open-agents)"
 SOURCE = "Source: NovaCopilot"
-REGULATIONS = ("gdpr", "dora", "ai-act", "nis2", "csrd", "eidas", "mica", "dsa", "data-act", "amlr")
 
 
 def build_url(path, **params):
@@ -49,7 +48,7 @@ def compliance_agent(country, industry=None, employees=None, turnover_eur=None):
 
 
 def regulatory_agent(regulation):
-    r = fetch_nova("regulation-week", reg=regulation)
+    r = fetch_nova("regulation-week", regulation=regulation)
     return _answer("regulatory", "What changed this week?", r["data"], [_proof(r)])
 
 
@@ -72,4 +71,40 @@ def risk_agent(act, role=None, jurisdiction=None, country=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(regulatory_agent("mica")["objects"].get("official_text"), indent=2))
+    print(json.dumps(risk_agent("gdpr")["objects"]["sanctions"].get("count"), indent=2))
+
+
+# ---- 1.3.0: sju NovaCopilot-agenter med fast svarshuvud ----
+# Varje svar bär alltid agent, version, source, confidence, evidence_count, partner_features_available.
+def _suite(name, **params):
+    r = fetch_nova(f"agents/{name}", **params)
+    data = r.get("data") if isinstance(r, dict) and "data" in r else r
+    return data
+
+
+def board_agent(company):
+    return _suite("board", company=company)
+
+
+def capital_agent(company):
+    return _suite("capital", company=company)
+
+
+def market_access_agent(company):
+    return _suite("market-access", company=company)
+
+
+def reputation_agent(company):
+    return _suite("reputation", company=company)
+
+
+def risk_agent_v2(company):
+    return _suite("risk", company=company)
+
+
+def supply_chain_agent(jurisdiction="eu"):
+    return _suite("supply-chain", jurisdiction=jurisdiction)
+
+
+def ai_capital_agent():
+    return _suite("ai-capital")

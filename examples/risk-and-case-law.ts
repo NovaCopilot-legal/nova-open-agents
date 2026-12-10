@@ -1,4 +1,4 @@
-// Run: node --experimental-strip-types examples/risk-and-case-law.ts
+// Kjør: node --experimental-strip-types examples/risk-and-case-law.ts
 import { riskAgent, caseLawAgent } from "../index.ts";
 
 const risk = await riskAgent("gdpr");

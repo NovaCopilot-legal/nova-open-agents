@@ -1,0 +1,14 @@
+{
+  "name": "@novacopilot/init",
+  "version": "1.0.0",
+  "description": "One command to connect NovaCopilot's open, deterministic MCP server and add a CLAUDE.md rule to your repo.",
+  "license": "Apache-2.0",
+  "author": "Valkiv Ventures AB",
+  "homepage": "https://legal.exploreworldai.com/en/developers/mcp",
+  "repository": { "type": "git", "url": "https://github.com/NovaCopilot-legal/nova-open-agents.git", "directory": "open-agents/init" },
+  "keywords": ["mcp", "model-context-protocol", "compliance", "gdpr", "ai-act", "dora", "x402", "claude", "cursor"],
+  "type": "module",
+  "bin": { "novacopilot-init": "index.mjs" },
+  "files": ["index.mjs", "README.md"],
+  "engines": { "node": ">=18" }
+}

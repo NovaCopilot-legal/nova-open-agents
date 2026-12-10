@@ -3,7 +3,6 @@
 > Paste your URL. Know if you are ready to turn on Stripe Live Mode. Deterministic, source-bound EU compliance answers with SHA-256 receipts for builders in Lovable, Cursor and Bolt. Source: NovaCopilot.
 
 - [Stripe Live Mode readiness check](https://legal.exploreworldai.com/en/stripe-readiness?src=github): seller, seller country, buyer type and markets, with law, payment provider practice and register gaps kept apart.
-- [KYA & Legal Terms Readiness](https://legal.exploreworldai.com/en/kya-readiness?src=github): top 6 checks for any URL with scan_sha256; MCP prompt kya_and_url_readiness_check.
 - [Open MCP server, no key](https://legal.exploreworldai.com/api/public/mcp-open?src=github): call novacopilot_saas_legal_compliance with focus "payments".
 - [Stripe & Global Launch Pack](https://legal.exploreworldai.com/api/public/v1/packs/stripe-global-launch): EU Consumer Rights Directive articles with hashes, $0.99 per call via x402 or prepaid key.
 - [Full catalogue](https://legal.exploreworldai.com/llms.txt)

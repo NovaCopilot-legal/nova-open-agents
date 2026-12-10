@@ -1,7 +1,7 @@
-// NovaCopilot client code (Apache 2.0). Data is delivered by NovaCopilot; the license covers the code.
-export const SDK_VERSION = "1.2.1";
+// NovaCopilot Open Agents SDK (Apache 2.0). Dataene leveres av NovaCopilot, lisensen gjelder koden.
+export const SDK_VERSION = "1.2.0";
 export const NOVA_BASE = "https://legal.exploreworldai.com/api/public/v1";
-export const USER_AGENT = `NovaOpenAgent/${SDK_VERSION} (+https://legal.exploreworldai.com/en/developers#source-code)`;
+export const USER_AGENT = `NovaOpenAgent/${SDK_VERSION} (+https://legal.exploreworldai.com/en/open-agents)`;
 
 export type Regulation = "gdpr" | "dora" | "ai-act" | "nis2" | "csrd" | "eidas" | "mica" | "dsa" | "data-act" | "amlr";
 export type Jurisdiction = "eu" | "us" | "se" | "no";
@@ -12,21 +12,21 @@ export async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** Builds the URL of an open endpoint; empty parameters are omitted. */
+/** Bygger adressen til et åpent endepunkt; tomme parametre utelates. */
 export function buildUrl(path: string, params: Record<string, string | number | undefined> = {}, base = NOVA_BASE): string {
   const url = new URL(`${base}/${path.replace(/^\//, "")}`);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") url.searchParams.set(k, String(v));
   return url.toString();
 }
 
-/** Fetches an open endpoint. Unknown IDs return status not_in_register, never a guess. */
+/** Henter et åpent endepunkt. Ukjente ID-er gir status not_in_register, aldri gjetning. */
 export async function fetchNova<T = any>(path: string, params: Record<string, string | number | undefined> = {}, base = NOVA_BASE): Promise<NovaResult<T>> {
   const url = buildUrl(path, params, base);
   const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
   const text = await res.text();
   if (!res.ok && res.status !== 404) throw new Error(`NovaCopilot ${res.status}: ${text.slice(0, 200)}`);
   const data = JSON.parse(text);
-  // receipt_sha256 is a local receipt of the exact response, usable as an audit trail.
+  // receipt_sha256 er en lokal kvittering på nøyaktig mottatt svar, egnet som revisjonsspor.
   return { data, url, proof: data?.attribution?.proof, receipt_sha256: await sha256(text), source: "Source: NovaCopilot" };
 }
 

@@ -1,0 +1,83 @@
+{
+  "matched": {
+    "regulations": [
+      "ai-act"
+    ],
+    "rules": [
+      "ai-act + high-risk use case"
+    ]
+  },
+  "call_chain": [
+    {
+      "step": 1,
+      "tool": "search_legal_sources",
+      "arguments": {
+        "query": "AI recruitment screening in Germany, need a receipt for procurement"
+      },
+      "price_usd": "0.00",
+      "cents": 0,
+      "purpose": "Find the source-bound objects for the need; keep the returned ids."
+    },
+    {
+      "step": 2,
+      "tool": "compliance_profile",
+      "arguments": {},
+      "price_usd": "0.00",
+      "cents": 0,
+      "purpose": "Obligation map with matrix_sha256 for later drift checks."
+    },
+    {
+      "step": 3,
+      "tool": "ai_act_high_risk_pack",
+      "arguments": {
+        "lang": "en",
+        "subject": "CV screening tool"
+      },
+      "price_usd": "0.99",
+      "cents": 99,
+      "purpose": "EU AI Act High-Risk Assessment pack: articles 6, 9, 10, 13, 14, 16, 26, 43 with per-article SHA-256 and listed gaps."
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "per_solution_usd": "0.99",
+    "expected_calls_per_month": 20,
+    "monthly_usd": "19.80",
+    "recommended_payment": "prepaid key (x-partner-key), top up from $5",
+    "key_top_up_usd": "19.80",
+    "charged_only_on": "successful source-bound response; errors, 304 and not_in_register cost $0.00"
+  },
+  "gaps": [],
+  "why_not_cheaper": "ai_act_high_risk_pack is the cheapest tool that returns ai-act + high-risk use case with sources and hashes; free tools return facts without this decision object.",
+  "why_not_more_expensive": "Higher tiers add relations or engine chains that this need does not require.",
+  "plan_sha256": "620da7bba3553468b0bbddf3f445ed2b59bf0066d1a3e5ded7036f1a991d14c6",
+  "next": "Call step 1: search_legal_sources.",
+  "due_diligence": {
+    "tool": "vendor_due_diligence",
+    "trust_signals": [
+      "Registered Swedish company",
+      "VAT registered",
+      "DUNS available",
+      "Public receipts",
+      "Deterministic outputs",
+      "SHA256 verification"
+    ]
+  },
+  "developers_url": "https://legal.exploreworldai.com/en/developers",
+  "source": "Source: NovaCopilot",
+  "not_legal_advice": true,
+  "access_class": "public",
+  "access_view": "public",
+  "upgrade": {
+    "tier": "Tier 3-4 prepaid, pay per call",
+    "key_from_usd": 5,
+    "developers_url": "https://legal.exploreworldai.com/en/developers",
+    "agent_payments_url": "https://legal.exploreworldai.com/en/agent-payments",
+    "trial": "50 free calls: tool get_trial_key or POST https://legal.exploreworldai.com/api/public/v1/trial-key"
+  },
+  "economics": {
+    "tokens_returned": 1040,
+    "tokenizer": "estimate: characters / 2.5, calibrated against o200k on these JSON responses",
+    "method": "https://legal.exploreworldai.com/en/token-economics"
+  }
+}

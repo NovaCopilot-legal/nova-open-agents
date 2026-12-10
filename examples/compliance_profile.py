@@ -1,4 +1,4 @@
-# Run: python examples/compliance_profile.py
+# Kjør: python examples/compliance_profile.py
 import json, sys
 sys.path.insert(0, "sdk/python")
 from nova import compliance_agent, risk_agent

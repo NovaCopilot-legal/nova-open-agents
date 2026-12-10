@@ -1,0 +1,32 @@
+# Copy to .github/workflows/novacopilot-compliance-check.yml
+# Runs when privacy, terms or AI feature files change. It warns and comments,
+# it never blocks the merge by default. No key needed for the open tools.
+name: NovaCopilot compliance check
+on:
+  pull_request:
+    paths: ["**/privacy*", "**/terms*", "**/cookie*", "**/*ai*", "compliance-profile.json"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask NovaCopilot which rules apply
+        run: |
+          PROFILE=$(cat compliance-profile.json 2>/dev/null || echo '{"sector":"saas","country":"se","use_cases":["chatbot"],"role":"deployer","employees":"50-249"}')
+          BODY=$(jq -nc --argjson p "$PROFILE" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"compliance_profile",arguments:$p}}')
+          curl -s -X POST "https://legal.exploreworldai.com/api/public/mcp-open?src=github-action" \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -H 'user-agent: novacopilot-github-action/1.0' --data "$BODY" \
+            | sed -n 's/^data: //p' | jq -r '.result.content[0].text' > novacopilot.json || true
+          { echo "### NovaCopilot regulatory check"; echo; echo "Rules that may apply to this change, with official sources:"; echo;
+            jq -r '.. | objects | select(.official_url? and .id?) | "- \(.id): \(.official_url)"' novacopilot.json 2>/dev/null | sort -u | head -20;
+            echo; echo "Review aid, not legal advice. Source: NovaCopilot"; } > comment.md
+          cat comment.md
+      - name: Comment on the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md || true

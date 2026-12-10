@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.exploreworldai.legal/novacopilot",
+  "title": "NovaCopilot",
+  "description": "Deterministic regulatory consequences, risks, sanctions, and actions across 15 industries.",
+  "version": "2.11.0",
+  "websiteUrl": "https://legal.exploreworldai.com/en/developers/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://legal.exploreworldai.com/api/public/mcp-open"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/NovaCopilot-legal/nova-open-agents",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://legal.exploreworldai.com/novacopilot-mark.svg",
+      "mimeType": "image/svg+xml"
+    },
+    {
+      "src": "https://legal.exploreworldai.com/novacopilot-mark.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "freshness": "https://legal.exploreworldai.com/en/freshness",
+      "eu_ai_act": "https://legal.exploreworldai.com/en/eu-ai-act",
+      "changelog": "https://legal.exploreworldai.com/en/changelog",
+      "summary": "Deterministic regulatory consequences, risks, sanctions, and actions across 15 industries. Get the consequences, not just the laws.",
+      "positioning": "NovaCopilot Regulatory Infrastructure. Deterministic Regulatory Consequence Graph for AI Agents & Enterprise Operations.",
+      "tool_counts": { "total": 19, "entry": 1, "receipt": 1, "connector": 2, "industry": 14, "cross_sector": 1, "legacy_callable": 34 },
+      "industry_servers": [
+        { "id": "bank", "tool": "novacopilot_bank_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/bank" },
+        { "id": "insurance", "tool": "novacopilot_insurance_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/insurance" },
+        { "id": "fintech-crypto", "tool": "novacopilot_fintech_crypto_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/fintech-crypto" },
+        { "id": "healthcare", "tool": "novacopilot_healthcare_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/healthcare" },
+        { "id": "saas", "tool": "novacopilot_saas_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/saas" },
+        { "id": "ecommerce", "tool": "novacopilot_ecommerce_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/ecommerce" },
+        { "id": "advertising-marketing", "tool": "novacopilot_advertising_marketing_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/advertising-marketing" },
+        { "id": "hr-recruitment", "tool": "novacopilot_hr_recruitment_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/hr-recruitment" },
+        { "id": "telecom", "tool": "novacopilot_telecom_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/telecom" },
+        { "id": "energy", "tool": "novacopilot_energy_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/energy" },
+        { "id": "transport-logistics", "tool": "novacopilot_transport_logistics_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/transport-logistics" },
+        { "id": "real-estate", "tool": "novacopilot_real_estate_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/real-estate" },
+        { "id": "public-sector", "tool": "novacopilot_public_sector_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/public-sector" },
+        { "id": "manufacturing", "tool": "novacopilot_manufacturing_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/manufacturing" },
+        { "id": "education", "tool": "novacopilot_education_legal_compliance", "url": "https://legal.exploreworldai.com/api/public/mcp/education" }
+      ]
+    }
+  }
+}

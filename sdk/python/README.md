@@ -1,6 +1,6 @@
-# NovaCopilot Python client
+# nova-open-agents (Python)
 
-Client functions for deterministic NovaCopilot JSON answers. No runtime dependencies. Free lookups need no key.
+Five open agents on NovaCopilot agent objects. No dependencies, no key.
 
 ```python
 from nova import risk_agent, case_law_agent
