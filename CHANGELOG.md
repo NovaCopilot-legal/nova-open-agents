@@ -8,6 +8,7 @@ Follows [Semantic Versioning](https://semver.org).
 - Rejected calls return `retry_with_your_input` with your own values kept and missing fields filled, free and without a key.
 - README shows a real recorded call with its `answer_sha256` and source receipt.
 - Canonical links point to legal.exploreworldai.com and exploreworldai.com.
+- Keyless runnable examples for finance: `dora-ict-incident-check.ts`, `mica-stablecoin-casps.ts` and `amlr-cash-limit-kyb.ts`, each printing legal basis, SHA-256 and any open gap.
 
 ## 1.3.0 (2026-10-19)
 - Seven NovaCopilot agents: Risk, Board, Capital, Market Access, Reputation, Supply Chain and AI Capital (`/api/public/v1/agents/{name}`).
