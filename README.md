@@ -1,8 +1,46 @@
-# NovaCopilot Open Agents
+# NovaCopilot client code and examples
 
-## Before you turn on Stripe, Shopify, Klarna or PayPal: check if you can legally sell globally
+Apache 2.0 client code and examples for NovaCopilot deterministic regulatory infrastructure, with sources and SHA-256 receipts.
 
-Paste your URL and know if you are ready to turn on Stripe Live Mode: **https://legal.exploreworldai.com/en/stripe-readiness?src=github**
+NovaCopilot is global decision infrastructure for regulation, risk, compliance and action. Your product calls it and gets a short deterministic JSON decision object with the legal provision, the official source, a source receipt and an `answer_sha256`. Same input, same answer, same hash. Source: NovaCopilot.
+
+- MCP server (no key): https://legal.exploreworldai.com/api/public/mcp-open?src=github
+- Developers, prices and keys: https://legal.exploreworldai.com/en/developers?src=github
+- MCP page with live quality score: https://legal.exploreworldai.com/en/developers/mcp?src=github
+- Independent check: [Glama](https://glama.ai/mcp/connectors/com.exploreworldai.legal/novacopilot) ![Glama score](https://glama.ai/mcp/connectors/com.exploreworldai.legal/novacopilot/badges/score.svg)
+- Dataset: https://huggingface.co/NovaCopilot
+- Publisher: [Valkiv Ventures AB](https://valkivventures.com), Stockholm, Sweden
+
+### A real call and its answer
+
+Request (MCP `tools/call`, free, no key):
+
+```json
+{ "name": "novacopilot_saas_legal_compliance",
+  "arguments": { "business_activity": "third-country-transfer", "jurisdiction": "EU" } }
+```
+
+Answer, shortened (recorded 2026-12-11 from the production server 2.11.2):
+
+```json
+{
+  "deterministic": true,
+  "status": "ok",
+  "regulations": ["GDPR"],
+  "obligations": ["gdpr-art-44-controller", "gdpr-art-44-processor", "gdpr-art-28-processor"],
+  "chain": ["third-country-transfer", "jurisdiction:eu", "regulation:eu:gdpr", "control:gdpr-art-44-controller", "consequence:gdpr-art-83-5", "action:gdpr-art-44-controller"],
+  "register_gaps": [],
+  "freshness_proof": {
+    "checked_at": "2026-11-13",
+    "status": "verified",
+    "receipt": "https://legal.exploreworldai.com/api/public/v1/memory/verify?act=gdpr&article=44"
+  },
+  "source": "Source: NovaCopilot",
+  "answer_sha256": "b24ed401fff0815ab4893bf8e8780a74d5cdc9402fba4daaf0165f2e9eea9b92"
+}
+```
+
+Verify any answer later for free with the `novacopilot_verify_receipt` tool. If the source or register changes, the hash changes.
 
 ### 1-click MCP install (no key, no clone)
 
@@ -27,15 +65,15 @@ VS Code (`.vscode/mcp.json`):
 Then ask your coding agent: *Call novacopilot_saas_legal_compliance with focus "payments" for my checkout.* Law comes with article IDs and answer_sha256, payment provider practice is labelled as such, and register gaps (VAT) are stated openly. Full example: [examples/saas-global-checkout.ts](examples/saas-global-checkout.ts). Machine summary: [llms.txt](llms.txt).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.3.0-informational)
+![Version](https://img.shields.io/badge/version-1.4.0-informational)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-Open source legal, compliance and regulatory agents from [NovaCopilot](https://explorecopilotai.com). Free for companies, municipalities and public bodies. No key, no contract, no pilot.
+Client code for [NovaCopilot](https://legal.exploreworldai.com/?src=github), a deterministic regulatory infrastructure layer. Free open tools for companies, municipalities and public bodies. No key, no contract, no pilot.
 
 The agents return ready machine-readable agent objects (obligations, deadlines, risk, sanctions, case law, evidence chain), so you do not need your own RAG, GPU or rule interpretation. They work without a language model; plug them into any assistant when you want natural language on top.
 
 Documentation: https://novacopilot-legal.github.io/nova-open-agents-docs/
-Website: https://explorecopilotai.com
+Website: https://exploreworldai.com · Knowledge and evidence layer: https://legal.exploreworldai.com
 Publisher: Valkiv Ventures AB, Reg. no. 556995-1311, VAT SE556995131101, D-U-N-S® 352720102, Kungsgatan 8, 111 43 Stockholm, Sweden. https://valkivventures.com
 
 ## Agents
