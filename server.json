@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.exploreworldai.legal/novacopilot",
   "title": "NovaCopilot",
-  "description": "Deterministic regulatory consequences, risks, sanctions, and actions across 15 industries.",
-  "version": "2.11.0",
+  "description": "NovaCopilot Risk Changes: deterministic obligations, deadlines and sanctions across 15 industries.",
+  "version": "2.11.1",
   "websiteUrl": "https://legal.exploreworldai.com/en/developers/mcp",
   "remotes": [
     {
