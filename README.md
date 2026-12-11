@@ -134,6 +134,8 @@ print(risk_agent("gdpr")["proof"])
 
 npm and PyPI packages (`nova-open-agents`) are prepared and will be published shortly. More in [`examples/`](examples).
 
+Finance and crypto, keyless, about 20 lines each: [`dora-ict-incident-check.ts`](examples/dora-ict-incident-check.ts) (DORA art. 17 to 19, banks and insurers), [`mica-stablecoin-casps.ts`](examples/mica-stablecoin-casps.ts) (MiCA authorisation), [`amlr-cash-limit-kyb.ts`](examples/amlr-cash-limit-kyb.ts) (AMLR obliged entities and due diligence). Each prints the legal basis, SHA-256 and any open gap.
+
 ## MCP
 
 ### National business answers
