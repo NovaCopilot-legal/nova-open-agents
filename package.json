@@ -1,10 +1,10 @@
 {
   "name": "nova-open-agents",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Open source legal, compliance, regulatory, case law and risk agents powered by NovaCopilot agent objects.",
   "license": "Apache-2.0",
   "author": "Valkiv Ventures AB (https://valkivventures.com)",
-  "homepage": "https://explorecopilotai.com",
+  "homepage": "https://legal.exploreworldai.com",
   "repository": { "type": "git", "url": "https://github.com/NovaCopilot-legal/nova-open-agents.git" },
   "keywords": ["regtech", "compliance", "legal", "ai-agents", "gdpr", "dora", "ai-act", "case-law", "mcp"],
   "type": "module",
