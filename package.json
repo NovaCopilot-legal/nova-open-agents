@@ -5,16 +5,41 @@
   "license": "Apache-2.0",
   "author": "Valkiv Ventures AB (https://valkivventures.com)",
   "homepage": "https://legal.exploreworldai.com",
-  "repository": { "type": "git", "url": "https://github.com/NovaCopilot-legal/nova-open-agents.git" },
-  "keywords": ["regtech", "compliance", "legal", "ai-agents", "gdpr", "dora", "ai-act", "case-law", "mcp"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NovaCopilot-legal/nova-open-agents.git"
+  },
+  "keywords": [
+    "regtech",
+    "compliance",
+    "legal",
+    "ai-agents",
+    "gdpr",
+    "dora",
+    "ai-act",
+    "case-law",
+    "mcp",
+    "eu-ai-act",
+    "amlr",
+    "mica"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE", "NOTICE"],
-  "engines": { "node": ">=18" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
-  "devDependencies": { "typescript": "^5.7.0" }
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
 }
