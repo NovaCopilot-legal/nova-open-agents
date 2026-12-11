@@ -2,6 +2,13 @@
 
 Follows [Semantic Versioning](https://semver.org).
 
+## 1.4.0 (2026-12-11)
+- Follows NovaCopilot MCP server 2.11.2: lighter tool definitions, industry tools name only industry and acts, cost and quota live in the parameters.
+- Industry risk change feeds now cover the Cyber Resilience Act, Data Act, MiCA and AMLR with strict matching.
+- Rejected calls return `retry_with_your_input` with your own values kept and missing fields filled, free and without a key.
+- README shows a real recorded call with its `answer_sha256` and source receipt.
+- Canonical links point to legal.exploreworldai.com and exploreworldai.com.
+
 ## 1.3.0 (2026-10-19)
 - Seven NovaCopilot agents: Risk, Board, Capital, Market Access, Reputation, Supply Chain and AI Capital (`/api/public/v1/agents/{name}`).
 - Every answer carries a fixed header: `agent`, `version`, `source: NovaCopilot`, `confidence`, `evidence_count`, `partner_features_available`.
